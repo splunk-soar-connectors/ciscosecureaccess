@@ -75,9 +75,7 @@ def _encode_filters(filters):
 
 # Secure Access API
 class SSE_API:
-    def __init__(
-        self, base_url, client_id, client_secret, auth_header_name="Authorization"
-    ):
+    def __init__(self, base_url, client_id, client_secret, auth_header_name="Authorization"):
         """Initialize the API client with its base URL and OAuth credentials."""
         self.base_url = base_url
         self.client_id = client_id
@@ -156,11 +154,7 @@ class SSE_API:
                 self.get_token()
             except HTTPError as exc:
                 response = exc.response
-                if (
-                    attempt == 0
-                    and response is not None
-                    and response.status_code == 401
-                ):
+                if attempt == 0 and response is not None and response.status_code == 401:
                     self.get_token()
                     continue
                 raise
@@ -259,9 +253,7 @@ class SSE_API:
                 operation=operation,
                 params={"offset": offset, "limit": limit},
             )
-            last_response = require_mapping(
-                parsed, f"{scope}/v2/{end_point} offset {offset}"
-            )
+            last_response = require_mapping(parsed, f"{scope}/v2/{end_point} offset {offset}")
             chunk = last_response.get(data_key) or []
             if not isinstance(chunk, list):
                 chunk = [chunk] if chunk is not None else []
@@ -331,9 +323,7 @@ class SSE_API:
     def list_network_devices(self):
         """List managed network devices in the organization."""
         res = self.query(scope="deployments", end_point="networkdevices", operation=GET)
-        return require_list(
-            self.parse_json_response(res), "list network devices response"
-        )
+        return require_list(self.parse_json_response(res), "list network devices response")
 
     def delete_network_device(self, origin_id: int):
         """DELETE deployments/v2/networkdevices/{originId}. Remove a network device."""
@@ -419,9 +409,7 @@ class SSE_API:
         """
         end_point = "deviceSettings/SWGEnabled/list"
         body = {"originIds": origin_ids}
-        res = self.query(
-            scope=deployments, end_point=end_point, operation=POST, request_data=body
-        )
+        res = self.query(scope=deployments, end_point=end_point, operation=POST, request_data=body)
         return self.parse_json_response(res)
 
     def set_swg_override_device_settings(self, value: str, origin_ids: list):
@@ -432,9 +420,7 @@ class SSE_API:
         """
         end_point = "deviceSettings/SWGEnabled/set"
         body = {"value": value, "originIds": origin_ids}
-        res = self.query(
-            scope=deployments, end_point=end_point, operation=POST, request_data=body
-        )
+        res = self.query(scope=deployments, end_point=end_point, operation=POST, request_data=body)
         return self.parse_json_response(res)
 
     def delete_swg_override_device_settings(self, origin_ids: list):
@@ -445,16 +431,12 @@ class SSE_API:
         """
         end_point = "deviceSettings/SWGEnabled/remove"
         body = {"originIds": origin_ids}
-        res = self.query(
-            scope=deployments, end_point=end_point, operation=POST, request_data=body
-        )
+        res = self.query(scope=deployments, end_point=end_point, operation=POST, request_data=body)
         return self.parse_json_response(res)
 
     def list_destination_lists(self):
         """List destination lists in the organization."""
-        result = self.query_all_pages(
-            scope=policies, end_point="destinationlists", operation=GET
-        )
+        result = self.query_all_pages(scope=policies, end_point="destinationlists", operation=GET)
         return result["data"]
 
     def create_destination_list(self, body: dict):
@@ -481,9 +463,7 @@ class SSE_API:
 
     def get_destinations_from_list_by_id(self, destination_list_id):
         """List destinations belonging to a destination list."""
-        end_point_destination_list_id = (
-            f"destinationlists/{destination_list_id}/destinations"
-        )
+        end_point_destination_list_id = f"destinationlists/{destination_list_id}/destinations"
         result = self.query_all_pages(
             scope=policies, end_point=end_point_destination_list_id, operation=GET
         )
@@ -507,9 +487,7 @@ class SSE_API:
         if comment is not None:
             obj["comment"] = comment
         payload = [obj]
-        res = self.query(
-            scope=policies, end_point=end_point, operation=POST, request_data=payload
-        )
+        res = self.query(scope=policies, end_point=end_point, operation=POST, request_data=payload)
         return self.parse_json_response(res)
 
     def remove_destinations_from_list(self, destination_list_id, destination_ids):
@@ -624,9 +602,7 @@ class SSE_API:
             params["ruleName"] = rule_name
         if filters is not None:
             params["filters"] = _encode_filters(filters)
-        res = self.query(
-            scope=policies, end_point=end_point, operation=GET, params=params
-        )
+        res = self.query(scope=policies, end_point=end_point, operation=GET, params=params)
         return self.parse_json_response(res)
 
     def create_rule(self, body):
@@ -638,9 +614,7 @@ class SSE_API:
               ruleDescription, rulePriority, ruleIsEnabled (optional).
         """
         end_point = "rules"
-        res = self.query(
-            scope=policies, end_point=end_point, operation=POST, request_data=body
-        )
+        res = self.query(scope=policies, end_point=end_point, operation=POST, request_data=body)
         return self.parse_json_response(res)
 
     def list_network_tunnel_groups(
@@ -667,9 +641,7 @@ class SSE_API:
         }
         if filters is not None:
             params["filters"] = _encode_filters(filters)
-        res = self.query(
-            scope=deployments, end_point=end_point, operation=GET, params=params
-        )
+        res = self.query(scope=deployments, end_point=end_point, operation=GET, params=params)
         return self.parse_json_response(res)
 
     def get_network_tunnel_group(self, ntg_id: int):
@@ -704,7 +676,5 @@ class SSE_API:
         }
         if filters is not None:
             params["filters"] = _encode_filters(filters)
-        res = self.query(
-            scope=deployments, end_point=end_point, operation=GET, params=params
-        )
+        res = self.query(scope=deployments, end_point=end_point, operation=GET, params=params)
         return self.parse_json_response(res)

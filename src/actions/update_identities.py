@@ -38,9 +38,7 @@ class UpdateIdentitiesOutput(ActionOutput):
     success: bool | None = None
 
 
-def update_identities(
-    params: UpdateIdentitiesParams, asset: Asset
-) -> UpdateIdentitiesOutput:
+def update_identities(params: UpdateIdentitiesParams, asset: Asset) -> UpdateIdentitiesOutput:
     """
     Update Identities (devices or security group tags).
     PUT /identities/registrations/{type}. Pass 1-250 identity objects as JSON array in identities_json.
@@ -52,9 +50,7 @@ def update_identities(
         raise ValueError("type must be 'device' or 'securityGroupTag'")
     if identity_type == "securitygrouptag":
         identity_type = "securityGroupTag"
-    identities_list = _parse_json_param(
-        params.identities_json, "identities_json", allow_list=True
-    )
+    identities_list = _parse_json_param(params.identities_json, "identities_json", allow_list=True)
     if len(identities_list) < 1 or len(identities_list) > MAX_IDENTITIES_UPDATE:
         raise ValueError("identities_json must contain 1-250 items")
     data = client.request_json(

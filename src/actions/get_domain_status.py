@@ -21,9 +21,7 @@ from ..sse_api_client import GET, investigate
 
 
 class GetDomainParams(Params):
-    domain: str = Param(
-        required=True, description="Domain name to look up (e.g. cisco.com)."
-    )
+    domain: str = Param(required=True, description="Domain name to look up (e.g. cisco.com).")
 
 
 class GetDomainStatusOutput(ActionOutput):

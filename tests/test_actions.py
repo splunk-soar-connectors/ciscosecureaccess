@@ -46,9 +46,7 @@ def test_get_passive_dns_maps_pagination_output():
     asset = MagicMock()
     asset.get_client.return_value = client
 
-    output = get_passive_dns(
-        GetPassiveDNSParams(domain="example.com", offset=10, limit=1), asset
-    )
+    output = get_passive_dns(GetPassiveDNSParams(domain="example.com", offset=10, limit=1), asset)
 
     assert output.total_records == 12
     assert output.returned_records == 1
@@ -206,9 +204,7 @@ def test_list_firewall_rules_builds_filtered_request():
         ),
     ],
 )
-def test_make_request_passes_supported_methods_to_client(
-    http_method, endpoint, body, parsed_body
-):
+def test_make_request_passes_supported_methods_to_client(http_method, endpoint, body, parsed_body):
     """Forward supported arbitrary-request parameters to the API client."""
     response = MagicMock(status_code=200, text='{"ok": true}')
     client = MagicMock()
@@ -259,9 +255,7 @@ def test_make_request_wraps_client_errors():
     client.make_request.side_effect = RuntimeError("request failed")
     asset = MagicMock()
     asset.get_client.return_value = client
-    params = CiscoSecureAccessMakeRequestParams(
-        http_method="GET", endpoint="deployments/v2/sites"
-    )
+    params = CiscoSecureAccessMakeRequestParams(http_method="GET", endpoint="deployments/v2/sites")
 
     with pytest.raises(ActionFailure, match="Request failed: request failed"):
         make_request(params, asset)
@@ -274,9 +268,7 @@ def test_create_rule_wraps_api_errors_with_readable_message():
     response.url = "https://api.sse.cisco.com/policies/v2/rules"
     response._content = b'{"message":"Rule name must not exceed 50 characters"}'
     client = MagicMock()
-    client.request_json.side_effect = requests.HTTPError(
-        "400 Client Error", response=response
-    )
+    client.request_json.side_effect = requests.HTTPError("400 Client Error", response=response)
     asset = MagicMock()
     asset.get_client.return_value = client
     params = CreateRuleParams(

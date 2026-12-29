@@ -40,9 +40,5 @@ def list_managed_devices(params: Params, asset: Asset) -> ListManagedDevicesOutp
     https://developer.cisco.com/docs/cloud-security/list-network-devices/
     """
     client = asset.get_client()
-    devices = client.request_json(
-        scope=deployments, end_point="networkdevices", operation=GET
-    )
-    return ListManagedDevicesOutput(
-        devices=require_list(devices, "list managed devices response")
-    )
+    devices = client.request_json(scope=deployments, end_point="networkdevices", operation=GET)
+    return ListManagedDevicesOutput(devices=require_list(devices, "list managed devices response"))

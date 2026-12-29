@@ -41,9 +41,7 @@ class GetNetworkDeviceOutput(ActionOutput):
     organizationId: int
 
 
-def get_network_device(
-    params: GetNetworkDeviceParams, asset: Asset
-) -> GetNetworkDeviceOutput:
+def get_network_device(params: GetNetworkDeviceParams, asset: Asset) -> GetNetworkDeviceOutput:
     """
     Get a network device by origin ID.
     GET deployments/v2/networkdevices/{originId}. Requires deployments.networkdevices:read.

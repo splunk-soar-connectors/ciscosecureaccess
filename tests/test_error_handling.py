@@ -33,9 +33,7 @@ def test_format_api_error_uses_api_message():
     error = requests.HTTPError("400 Client Error", response=response)
 
     assert format_api_error(error) == "Invalid rule"
-    assert (
-        format_action_error("Request failed", error) == "Request failed: Invalid rule"
-    )
+    assert format_action_error("Request failed", error) == "Request failed: Invalid rule"
 
 
 def test_format_api_error_preserves_generic_message():
@@ -54,9 +52,7 @@ def test_connectivity_converts_client_errors_to_action_failure():
     asset = MagicMock()
     asset.get_client.return_value = client
 
-    with pytest.raises(
-        ActionFailure, match="Connectivity test failed: authentication failed"
-    ):
+    with pytest.raises(ActionFailure, match="Connectivity test failed: authentication failed"):
         run_connectivity_test(asset)
 
 
@@ -79,9 +75,7 @@ def test_make_request_does_not_echo_invalid_body():
         body='{"client_secret":',
     )
 
-    with pytest.raises(
-        ActionFailure, match="Invalid JSON in the body parameter"
-    ) as error:
+    with pytest.raises(ActionFailure, match="Invalid JSON in the body parameter") as error:
         make_request(params, MagicMock())
 
     assert "client_secret" not in str(error.value)

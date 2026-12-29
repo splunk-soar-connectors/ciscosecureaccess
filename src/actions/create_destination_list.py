@@ -66,9 +66,7 @@ def _destinations_for_create_destination_list(
     """Parse and validate optional destination-list entries for an API request."""
     if destinations_json is None or not str(destinations_json).strip():
         return None
-    parsed = _parse_json_param(
-        str(destinations_json).strip(), "destinations_json", allow_list=True
-    )
+    parsed = _parse_json_param(str(destinations_json).strip(), "destinations_json", allow_list=True)
     if len(parsed) > MAX_DESTINATIONS_CREATE_DESTINATION_LIST:
         raise ValueError(
             f"destinations_json must contain at most "
@@ -81,9 +79,7 @@ def _destinations_for_create_destination_list(
         dest = item.get("destination")
         typ = item.get("type")
         if dest is None or typ is None:
-            raise ValueError(
-                f"destinations_json[{i}] must include destination and type fields"
-            )
+            raise ValueError(f"destinations_json[{i}] must include destination and type fields")
         dest_s = str(dest).strip()
         typ_s = str(typ).strip()
         if not dest_s:

@@ -76,9 +76,7 @@ def _parse_make_request_body(value: str | None):
         raise ActionFailure("Invalid JSON in the body parameter.") from exc
 
 
-def make_request(
-    params: CiscoSecureAccessMakeRequestParams, asset: Asset
-) -> MakeRequestOutput:
+def make_request(params: CiscoSecureAccessMakeRequestParams, asset: Asset) -> MakeRequestOutput:
     """Make an HTTP request to any Cisco Secure Access API endpoint using the configured asset credentials."""
     endpoint = params.endpoint.strip()
     if endpoint.lower().startswith(("http://", "https://")):
@@ -90,9 +88,7 @@ def make_request(
         raise ActionFailure("The endpoint parameter must contain an API path.")
 
     headers = _parse_make_request_json_object(params.headers, "headers")
-    query_parameters, query_string = _parse_make_request_query_parameters(
-        params.query_parameters
-    )
+    query_parameters, query_string = _parse_make_request_query_parameters(params.query_parameters)
     body = _parse_make_request_body(params.body)
 
     client = asset.get_client()

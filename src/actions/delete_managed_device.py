@@ -50,6 +50,4 @@ def delete_managed_device(
         data = {"success": True, "message": "Network device removed"}
     else:
         data = require_mapping(response.json(), "delete network device response")
-    return DeleteManagedDeviceOutput(
-        success=data.get("success", True), message=data.get("message")
-    )
+    return DeleteManagedDeviceOutput(success=data.get("success", True), message=data.get("message"))

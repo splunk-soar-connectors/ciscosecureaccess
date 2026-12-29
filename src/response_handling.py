@@ -20,9 +20,7 @@ class UnexpectedAPIResponse(ValueError):
 def require_mapping(value, context: str) -> dict:
     """Require a JSON object and include the API context in the error."""
     if not isinstance(value, dict):
-        raise UnexpectedAPIResponse(
-            f"Unexpected API response for {context}: expected an object"
-        )
+        raise UnexpectedAPIResponse(f"Unexpected API response for {context}: expected an object")
     return value
 
 
@@ -31,7 +29,5 @@ def require_list(value, context: str, *, allow_none: bool = True) -> list:
     if value is None and allow_none:
         return []
     if not isinstance(value, list):
-        raise UnexpectedAPIResponse(
-            f"Unexpected API response for {context}: expected an array"
-        )
+        raise UnexpectedAPIResponse(f"Unexpected API response for {context}: expected an array")
     return value

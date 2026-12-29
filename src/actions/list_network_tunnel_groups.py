@@ -117,9 +117,7 @@ def list_network_tunnel_groups(
         "limit": limit,
         "sortBy": getattr(params, "sort_by", "name"),
         "sortOrder": getattr(params, "sort_order", "asc"),
-        "includeStatuses": "true"
-        if getattr(params, "include_statuses", False)
-        else "false",
+        "includeStatuses": "true" if getattr(params, "include_statuses", False) else "false",
     }
     if filters_obj is not None:
         request_params["filters"] = _encode_filters(filters_obj)

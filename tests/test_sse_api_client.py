@@ -114,9 +114,7 @@ def test_query_all_pages_stops_when_total_reached(client):
             {"status": "ok", "meta": {"limit": 1, "total": 2}, "data": [{"id": 2}]},
         ],
     ) as request_json:
-        result = client.query_all_pages(
-            scope="policies", end_point="destinationlists", limit=1
-        )
+        result = client.query_all_pages(scope="policies", end_point="destinationlists", limit=1)
 
     assert [call.kwargs["params"] for call in request_json.call_args_list] == [
         {"page": 1, "limit": 1},
@@ -251,9 +249,10 @@ def test_query_refreshes_token_once_on_401(client):
 
     assert result is second_response
     assert get_token.call_count == 1
-    assert [
-        call.kwargs["headers"]["Authorization"] for call in request.call_args_list
-    ] == ["Bearer test-token", "Bearer refreshed-token"]
+    assert [call.kwargs["headers"]["Authorization"] for call in request.call_args_list] == [
+        "Bearer test-token",
+        "Bearer refreshed-token",
+    ]
 
 
 def test_passive_dns_forwards_pagination_and_returns_page_info(client):
@@ -295,8 +294,7 @@ def test_query_uses_requests_tls_verification_default(client):
     assert "verify" not in request.call_args.kwargs
     assert request.call_args.kwargs["method"] == "GET"
     assert (
-        request.call_args.kwargs["url"]
-        == "https://api.sse.cisco.com/deployments/v2/networkdevices"
+        request.call_args.kwargs["url"] == "https://api.sse.cisco.com/deployments/v2/networkdevices"
     )
 
 

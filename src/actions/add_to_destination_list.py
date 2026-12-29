@@ -26,9 +26,7 @@ class AddToDestinationListParams(Params):
         required=False,
         description="Destination List ID. If not provided, the default destination list ID will be used.",
     )
-    destination: str = Param(
-        required=True, description="Destination URL, domain, or IP address"
-    )
+    destination: str = Param(required=True, description="Destination URL, domain, or IP address")
     comment: str = Param(required=False, description="Comment for the destination")
 
 
@@ -66,9 +64,7 @@ def _find_added_destination_row(
         if with_comment:
             matches_dest = with_comment
 
-    return sorted(
-        matches_dest, key=lambda row: str(row.get("createdAt") or ""), reverse=True
-    )[0]
+    return sorted(matches_dest, key=lambda row: str(row.get("createdAt") or ""), reverse=True)[0]
 
 
 def add_to_destination_list(
@@ -114,6 +110,4 @@ def add_to_destination_list(
     if added_row and added_row.get("id") is not None:
         added_id = str(added_row["id"])
         destination_list = {**destination_list, "destinations": [added_row]}
-    return AddToDestinationListOutput(
-        addedDestinationId=added_id, destinationList=destination_list
-    )
+    return AddToDestinationListOutput(addedDestinationId=added_id, destinationList=destination_list)

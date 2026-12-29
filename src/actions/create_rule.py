@@ -134,10 +134,7 @@ def create_rule(params: CreateRuleParams, asset: Asset) -> CreateRuleOutput:
         "ruleConditions": rule_conditions,
         "ruleSettings": rule_settings,
     }
-    if (
-        getattr(params, "rule_description", None)
-        and str(params.rule_description).strip()
-    ):
+    if getattr(params, "rule_description", None) and str(params.rule_description).strip():
         body["ruleDescription"] = params.rule_description.strip()
     if getattr(params, "rule_priority", None) is not None:
         body["rulePriority"] = params.rule_priority
@@ -159,8 +156,6 @@ def create_rule(params: CreateRuleParams, asset: Asset) -> CreateRuleOutput:
                 data["ruleConditions"], ("attributeValue",)
             )
         if "ruleSettings" in data:
-            data["ruleSettings"] = _stringify_item_values(
-                data["ruleSettings"], ("settingValue",)
-            )
+            data["ruleSettings"] = _stringify_item_values(data["ruleSettings"], ("settingValue",))
     data = require_mapping(data, "CreateRuleOutput output")
     return CreateRuleOutput(**data)

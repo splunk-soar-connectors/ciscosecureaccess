@@ -57,8 +57,8 @@ required-environments = [
 
 [tool.ruff]
 output-format = "full"  # <full|concise>
-fix = true
-target-version = "py313"
+line-length = 100
+target-version = "py39"
 
 [tool.ruff.lint]
 select = [
@@ -69,6 +69,7 @@ select = [
     "A",    # builtins
     "DTZ",  # datetime footguns
     "T10",  # breakpoints
+    "I",    # import sorting
     "ISC",  # implicit string concatenation
     "PT",   # pytest style
     "SIM",  # simplify
@@ -97,16 +98,8 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
     "ANN",  # Disable flake8-annotations rules for test files
     "S",    # Disable flake8-bandit rules for test files
 ]
-"test/**/*" = [
-    "ANN",
-    "S",
-    "PLC0415",  # Local imports in tests are intentional
-]
-"src/app.py" = [
-    "PT",  # Disable pytest rules for connector modules (not test files)
-]
-"src/sse_api_client.py" = [
-    "PT",
+"src/**/*" = [
+    "PT",  # Disable pytest rules for src files
 ]
 
 [tool.ruff.lint.pyupgrade]

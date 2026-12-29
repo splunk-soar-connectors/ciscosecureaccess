@@ -25,9 +25,7 @@ def format_api_error(exc: Exception) -> str:
     except (TypeError, ValueError):
         response_data = None
     if isinstance(response_data, dict):
-        return str(
-            response_data.get("message") or response_data.get("error") or message
-        )
+        return str(response_data.get("message") or response_data.get("error") or message)
     return message
 
 

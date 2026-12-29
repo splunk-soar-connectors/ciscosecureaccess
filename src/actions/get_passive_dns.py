@@ -22,9 +22,7 @@ from ..sse_api_client import GET, PDNS_DEFAULT_LIMIT, PDNS_MAX_LIMIT, investigat
 class GetPassiveDNSParams(Params):
     """Parameters for Get Passive DNS. GET investigate/v2/pdns/name/{domain}."""
 
-    domain: str = Param(
-        required=True, description="The domain to get passive DNS records for."
-    )
+    domain: str = Param(required=True, description="The domain to get passive DNS records for.")
     offset: int = Param(
         required=False,
         default=0,

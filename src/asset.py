@@ -22,9 +22,7 @@ class Asset(BaseAsset):
     """Represent a Cisco Secure Access asset and its authentication settings."""
 
     base_url: str = AssetField(default="https://api.sse.cisco.com")
-    client_id: str = AssetField(
-        sensitive=False, description="Client ID for authentication"
-    )
+    client_id: str = AssetField(sensitive=False, description="Client ID for authentication")
     client_secret: str = AssetField(
         sensitive=True, description="Client Secret key for authentication"
     )

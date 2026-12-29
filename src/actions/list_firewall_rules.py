@@ -63,9 +63,7 @@ class ListFirewallRulesOutput(ActionOutput):
     firewall_rules: list[FirewallRule] | None = None
 
 
-def list_firewall_rules(
-    params: ListFirewallRulesParams, asset: Asset
-) -> ListFirewallRulesOutput:
+def list_firewall_rules(params: ListFirewallRulesParams, asset: Asset) -> ListFirewallRulesOutput:
     """
     List access rules in the organization's Access policy.
     GET policies/v2/rules. Requires policies.rules:read.
@@ -88,11 +86,7 @@ def list_firewall_rules(
         operation=GET,
         params=request_params,
     )
-    rules = (
-        (data.get("results") or data.get("result") or [])
-        if isinstance(data, dict)
-        else []
-    )
+    rules = (data.get("results") or data.get("result") or []) if isinstance(data, dict) else []
     return ListFirewallRulesOutput(
         count=data.get("count") if isinstance(data, dict) else None,
         firewall_rules=rules,

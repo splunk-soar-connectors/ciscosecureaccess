@@ -45,9 +45,7 @@ class ListVirtualAppliancesOutput(ActionOutput):
     virtualAppliances: list[VirtualAppliance]
 
 
-def list_virtual_appliances(
-    params: Params, asset: Asset
-) -> ListVirtualAppliancesOutput:
+def list_virtual_appliances(params: Params, asset: Asset) -> ListVirtualAppliancesOutput:
     """
     List all virtual appliances.
     https://developer.cisco.com/docs/cloud-security/list-virtual-appliances/

@@ -42,9 +42,7 @@ def create_cisco_secure_access_soar_connector_app() -> App:
         try:
             token = client.get_token()
         except Exception as exc:
-            raise ActionFailure(
-                format_action_error("Connectivity test failed", exc)
-            ) from exc
+            raise ActionFailure(format_action_error("Connectivity test failed", exc)) from exc
         if not token:
             raise ActionFailure("Unable to get auth token")
 

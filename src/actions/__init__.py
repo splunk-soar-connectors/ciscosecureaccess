@@ -235,8 +235,7 @@ def register_actions(app: App) -> App:
         read_only=True,
         description="List access policy rules.",
         verbose=(
-            "Lists access policy rules. Use rule_name or filters to narrow results "
-            "when needed."
+            "Lists access policy rules. Use rule_name or filters to narrow results when needed."
         ),
     )
 

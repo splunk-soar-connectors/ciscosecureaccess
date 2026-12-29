@@ -31,9 +31,7 @@ class GetDomainRiskScoreOutput(ActionOutput):
     indicators: list[DomainRiskIndicator] | None = None
 
 
-def get_domain_risk_score(
-    params: GetDomainParams, asset: Asset
-) -> GetDomainRiskScoreOutput:
+def get_domain_risk_score(params: GetDomainParams, asset: Asset) -> GetDomainRiskScoreOutput:
     """
     Get Domain Risk Score.
     https://developer.cisco.com/docs/cloud-security/get-risk-score-for-domain/
