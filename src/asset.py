@@ -12,8 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from soar_sdk.asset import AssetField
-from soar_sdk.asset import BaseAsset
+from soar_sdk.asset import AssetField, BaseAsset
 
 from .sse_api_client import SSE_API
 

@@ -30,14 +30,12 @@ or implied.
 import json
 
 import requests
-from oauthlib.oauth2 import BackendApplicationClient
-from oauthlib.oauth2 import TokenExpiredError
+from oauthlib.oauth2 import BackendApplicationClient, TokenExpiredError
 from requests import HTTPError
 from requests.auth import HTTPBasicAuth
 from requests_oauthlib import OAuth2Session
 
 from .response_handling import require_list, require_mapping
-
 
 # key scopes
 policies = "policies"
